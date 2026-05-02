@@ -1,0 +1,446 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #f4f5f6;
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ===== Navigation ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: #fff;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 56px;
+}
+.navbar .logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #14588F;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.navbar .logo i { font-style: normal; }
+.navbar .nav-links { display: flex; gap: 20px; list-style: none; }
+.navbar .nav-links a {
+  text-decoration: none;
+  color: #666;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+.navbar .nav-links a:hover { color: #14588F; }
+
+/* ===== Layout ===== */
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 80px 16px 40px;
+}
+
+/* ===== Header ===== */
+.header { text-align: center; margin-bottom: 28px; }
+.header h1 { font-size: 28px; font-weight: 700; color: #222; margin-bottom: 6px; }
+.header p { font-size: 14px; color: #888; }
+
+/* ===== Card ===== */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+/* ===== Inbox Top Bar (dark terminal style) ===== */
+.inbox-topbar {
+  background: #2c3e50;
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.inbox-topbar .status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2ecc71;
+  display: inline-block;
+  flex-shrink: 0;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ===== Inbox Body ===== */
+.inbox-body { padding: 20px; }
+.email-display {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.email-display input {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 16px;
+  font-size: 18px;
+  font-weight: 600;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fafafa;
+  color: #14588F;
+  outline: none;
+  cursor: default;
+}
+.email-display .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: #14588F;
+  color: #fff;
+}
+.btn-primary:hover { background: #0f4270; }
+.btn-ghost {
+  background: transparent;
+  color: #14588F;
+  border: 2px solid #14588F;
+}
+.btn-ghost:hover { background: rgba(20,88,143,0.06); }
+.btn-sm { padding: 6px 14px; font-size: 13px; }
+.btn-success {
+  background: #27ae60;
+  color: #fff;
+}
+.btn-success:hover { background: #1e8449; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===== Status Bar ===== */
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0 0;
+  font-size: 13px;
+  color: #888;
+  border-top: 1px solid #f0f0f0;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.status-bar .status-indicator { display: flex; align-items: center; gap: 6px; }
+.status-bar .status-indicator .dot {
+  width: 6px; height: 6px; border-radius: 50%; background: #2ecc71; display: inline-block;
+}
+.countdown { color: #e67e22; font-weight: 600; margin-left: auto; }
+
+/* ===== Collapsible Custom Address ===== */
+.custom-address-panel { border-top: 1px solid #f0f0f0; }
+.custom-address-toggle {
+  display: block;
+  width: 100%;
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: #14588F;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s;
+}
+.custom-address-toggle:hover { background: #f8f9fa; }
+.custom-address-body {
+  padding: 0 20px 16px;
+  display: none;
+}
+.custom-address-body.open { display: block; }
+.custom-address-body .addr-input-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.custom-address-body .addr-input-group input {
+  flex: 1;
+  min-width: 140px;
+  padding: 10px 14px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.custom-address-body .addr-input-group input:focus { border-color: #14588F; }
+.custom-address-body .addr-input-group .domain-suffix {
+  font-size: 14px;
+  color: #888;
+  white-space: nowrap;
+}
+
+/* ===== Messages Table ===== */
+.messages-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+.messages-header .badge {
+  background: #14588F;
+  color: #fff;
+  border-radius: 12px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.messages-header .auto-refresh {
+  margin-left: auto;
+  font-size: 12px;
+  color: #999;
+  font-weight: 400;
+}
+.messages-table { width: 100%; border-collapse: collapse; }
+.messages-table th {
+  text-align: left;
+  padding: 10px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fafafa;
+}
+.messages-table td {
+  padding: 12px 20px;
+  font-size: 14px;
+  border-bottom: 1px solid #f5f5f5;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.messages-table tr:nth-child(even) td { background: #fafbfc; }
+.messages-table tr:hover td { background: #eef5fb; }
+.messages-table td.sender { font-weight: 500; color: #14588F; }
+.messages-table td.subject { color: #333; }
+.messages-table td.time { color: #999; font-size: 13px; white-space: nowrap; }
+.messages-table tr.new td { font-weight: 600; }
+
+/* ===== Empty State ===== */
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: #bbb;
+}
+.empty-state .icon { font-size: 48px; margin-bottom: 12px; }
+.empty-state p { font-size: 15px; }
+
+/* ===== Loading ===== */
+.loading-bar {
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 13px;
+  color: #14588F;
+  display: none;
+}
+.loading-bar.active { display: block; }
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #ccc;
+  border-top-color: #14588F;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== Features Grid ===== */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.feature-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+.feature-card .f-icon { font-size: 28px; margin-bottom: 8px; }
+.feature-card h4 { font-size: 14px; font-weight: 600; color: #333; margin-bottom: 4px; }
+.feature-card p { font-size: 12px; color: #999; }
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  font-size: 12px;
+  color: #bbb;
+}
+
+/* ===== Modal ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: #fff;
+  border-radius: 14px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+  animation: modalIn 0.2s ease;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid #f0f0f0;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 1;
+}
+.modal-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #222;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 12px;
+}
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #999;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.modal-close:hover { color: #333; }
+.modal-body { padding: 20px 24px; }
+.modal-body .meta { margin-bottom: 16px; }
+.modal-body .meta-item {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 6px;
+}
+.modal-body .meta-item strong { color: #333; }
+.modal-body .content {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #333;
+  word-break: break-word;
+}
+.modal-body .content iframe {
+  width: 100%;
+  border: none;
+}
+
+/* ==== 邮箱标签容器 ==== */
+.mailbox-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* 单个标签 */
+.mailbox-tab {
+  padding: 4px 10px;
+  border: 1px solid #14588F;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #14588F;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.mailbox-tab:hover { background: rgba(20,88,143,0.06); }
+
+/* 激活状态 */
+.mailbox-tab.active {
+  background: #14588F;
+  color: #fff;
+}
+
+/* 删除按钮（×） */
+.mailbox-tab .close {
+  font-size: 12px;
+  color: rgba(0,0,0,0.4);
+  cursor: pointer;
+}
+.mailbox-tab .close:hover { color: rgba(0,0,0,0.8); }
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .container { padding: 72px 12px 24px; }
+  .header h1 { font-size: 22px; }
+  .email-display input { font-size: 15px; min-width: 140px; }
+  .btn-group .btn { font-size: 13px; padding: 8px 14px; }
+  .status-bar { font-size: 12px; gap: 10px; }
+  .countdown { margin-left: 0; width: 100%; }
+  .messages-table td, .messages-table th { padding: 10px 14px; font-size: 13px; }
+  .navbar { padding: 0 12px; }
+  .navbar .nav-links { gap: 12px; }
+  .features-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .modal { margin: 10px; }
+  .modal-header, .modal-body { padding: 14px 16px; }
+}

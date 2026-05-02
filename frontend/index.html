@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temp Mail - 临时邮箱</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo"><i>&#9993;</i> Temp Mail</a>
+    <ul class="nav-links">
+      <li><a href="#" id="renewNavBtn">&#x21bb; 新地址</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="header">
+      <h1>临时邮箱</h1>
+      <p>保护您的隐私，无需注册即可接收邮件</p>
+    </div>
+
+    <!-- Inbox Card -->
+    <div class="card">
+      <div class="inbox-topbar">
+        <span class="status-dot"></span>
+        <span>您的临时收件箱</span>
+      </div>
+      <div class="inbox-body">
+        <!-- 邮箱标签列表 -->
+        <div class="mailbox-tabs">
+          <div class="mailbox-tabs-list" id="mailboxTabsList"></div>
+          <button class="btn btn-sm btn-ghost" id="btnNewMailbox">+ 新建</button>
+        </div>
+        <div class="email-display">
+          <input type="text" id="emailAddress" readonly placeholder="创建邮箱中...">
+          <div class="btn-group">
+            <button class="btn btn-ghost btn-sm" id="copyBtn">&#128203; 复制</button>
+            <button class="btn btn-primary btn-sm" id="renewBtn">&#x21bb; 新地址</button>
+          </div>
+        </div>
+        <div class="status-bar">
+          <span class="status-indicator"><span class="dot"></span> 活跃</span>
+          <span>开始时间：<span id="startTime">--</span></span>
+          <span>消息：<span id="msgCount">0</span></span>
+          <span class="countdown" id="countdown">24:00:00</span>
+        </div>
+      </div>
+
+      <!-- Custom Address Collapse -->
+      <div class="custom-address-panel">
+        <button class="custom-address-toggle" id="customToggle">&#x2699; 自定义邮箱地址</button>
+        <div class="custom-address-body" id="customBody">
+          <div class="addr-input-group">
+            <input type="text" id="customUser" placeholder="输入用户名" maxlength="32">
+            <span class="domain-suffix">@deltajohnsons.com</span>
+            <button class="btn btn-success btn-sm" id="customCreateBtn">创建</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Messages Card -->
+    <div class="card">
+      <div class="messages-header">
+        <span>&#128228; 收件箱</span>
+        <span class="badge" id="badgeCount">0</span>
+        <span class="auto-refresh">自动刷新 (3s)</span>
+      </div>
+      <div class="loading-bar" id="loadingBar"><span class="spinner"></span>加载中...</div>
+      <table class="messages-table" id="msgTable">
+        <thead>
+          <tr>
+            <th>发件人</th>
+            <th>主题</th>
+            <th>接收时间</th>
+          </tr>
+        </thead>
+        <tbody id="msgBody">
+          <!-- Rows inserted here -->
+        </tbody>
+      </table>
+      <div class="empty-state" id="emptyState">
+        <div class="icon">&#128235;</div>
+        <p>暂无消息</p>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="f-icon">&#9889;</div>
+        <h4>即时</h4>
+        <p>3秒自动刷新</p>
+      </div>
+      <div class="feature-card">
+        <div class="f-icon">&#128274;</div>
+        <h4>私密</h4>
+        <p>无需注册</p>
+      </div>
+      <div class="feature-card">
+        <div class="f-icon">&#128465;</div>
+        <h4>自动删除</h4>
+        <p>24小时过期</p>
+      </div>
+      <div class="feature-card">
+        <div class="f-icon">&#8734;</div>
+        <h4>无限制</h4>
+        <p>收发任意邮件</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      Temp Mail &copy; 2026 &middot; 基于 Mail.tm API
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalSubject">邮件主题</h3>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="meta">
+          <div class="meta-item"><strong>发件人：</strong><span id="modalFrom"></span></div>
+          <div class="meta-item"><strong>日期：</strong><span id="modalDate"></span></div>
+        </div>
+        <div class="content" id="modalContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
